@@ -1,48 +1,44 @@
+let prodlist=document.getElementById("unolist");
+let box=document.getElementById("searchbox");
 const products = [
-    "Laptop",
-    "Keyboard",
-    "Mouse",
-    "Monitor",
-    "Headphones",
-    "Speaker",
-    "Mobile",
-    "Tablet",
-    "Camera",
-    "Printer"
+  "Laptop",
+  "Keyboard",
+  "Mouse",
+  "Monitor",
+  "Headphones",
+  "Speaker",
+  "Mobile",
+  "Tablet",
+  "Camera",
+  "Printer"
 ];
 
-const searchInput= document.getElementById("searchInput");
-const productList= document.getElementById("productList");
 
-function displayProducts(productArray){
-    productList.innerHTML= "";
-    if(productArray.length===0){
-        const li=document.createElement("li");
-        li.textContent= "No product";
-        productList.appendChild(li);
-        return;
+products.forEach(product=>{
+  let newitem=document.createElement("li");
+  newitem.innerText=product;
+  prodlist.appendChild(newitem);
+})
+
+box.addEventListener("input", function(){
+  prodlist.innerHTML="";
+  let query=event.target.value;
+  let matchcount=0;
+  products.forEach(product=>{
+    let prodlower=product.toLowerCase();
+    if(prodlower.includes(query)){
+      let newitem=document.createElement("li");
+      newitem.innerText=product;
+      prodlist.append(newitem);
+
+      matchcount++;
     }
 
-    productArray.forEach(funtion(product){
-        const li = document.createElement("li");
-        li.textContent= product;
-        productList.appendChild(li);
+  });
 
-    });
-}
-
-displayProducts(products);
-
-searchInput.addEventListener("input", function () {
-
-    const searchText = searchInput.value.toLowerCase();
-
-    const filteredProducts = products.filter(function(product){
-
-        return product.toLowerCase().includes(searchText);
-
-    });
-
-    displayProducts(filteredProducts);
-
-});
+  if(matchcount===0){
+    let nomatch=document.createElement("li");
+    nomatch.innerText="No products found";
+    prodlist.append(nomatch);
+  }
+})
