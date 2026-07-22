@@ -1,0 +1,66 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color:white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    width: 350px;
+    background-color: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px lightblue;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: blue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: dodgerblue;
+}
+
+.card {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid black;
+    border-radius: 8px;
+    background-color: white;
+}
+
+.card h3 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.card p {
+    margin: 8px 0;
+    font-size: 17px;
+}
